@@ -1,0 +1,277 @@
+*{
+    margin: 0;
+    padding: 0;
+     
+}
+.body{
+   font-weight: 3400;
+    max-width: 100%;
+   
+}
+.logo{
+    font-size: 27px;
+    color: white;
+    font-weight: bold;
+    
+}
+.container{
+    width: 1400px;
+    margin: 0 auto;
+   
+     
+}
+header{
+    padding: 30px 0;
+}
+ul{
+    float: right;
+    list-style: none;
+   width: 30%;
+}
+header nav ul{
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    font-size: 18px;
+    justify-content: flex-end; 
+    
+}
+li a {
+    text-decoration: none;
+    color:black;
+}
+.btn{
+    background-color: rgb(255, 0, 0);
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;  
+     animation: pulse 2s infinite;   
+}
+.nav-links {
+   display: flex;         
+    align-items: center;  
+    list-style: none;     
+    gap: 40px;
+  
+ 
+}
+header .logo{
+    text-transform: uppercase;    
+}   
+body {
+    
+    background: radial-gradient(circle at center, #1e293b 0%, #0a0a0c 100%);
+    min-height: 100vh;
+}
+
+.active a {
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    text-shadow: #ffffff 1px 1px 2px;
+}
+.hero{
+    color: white;
+    padding: 250px 0;
+    font-size: 18px;
+}
+/* Основной контейнер-карточка */
+.hero-content {
+    display: flex;             /* Выстраивает текст и фото в ряд */
+    align-items: center;       /* Центрирует по вертикали */
+    justify-content: space-between; /* Текст слева, фото справа */
+    max-width: 1000px;
+    max-height: 1000px;
+    padding: 40px;             /* Внутренние отступы */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Тонкий светлый бордер */
+    border-radius: 20px;    
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+    max-width: 60%;  
+           
+}
+.hero-container-img {
+    width: 350px;             
+    height: auto;   
+    mix-blend-mode: screen;   
+}
+.hero {
+    padding: 150px 0;
+    color: white;
+}
+.btn-hero {
+    background-color: red;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3. Пульсация кнопки */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+/* --- ПРИМЕНЕНИЕ СТИЛЕЙ --- */
+
+.hero-content.reveal {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.hero-container-img.floating {
+    animation: float 4s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+
+.btn-hero.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Стили для списка с иконками */
+.info-list {
+    margin: 25px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateX(10px); /* Текст слегка сдвигается при наведении */
+}
+
+.info-item i {
+    color: #ff0000; /* Цвет иконок под цвет кнопки */
+    font-size: 20px;
+    margin-top: 4px;
+}
+
+.info-item strong {
+    display: block;
+    color: white;
+    font-size: 16px;
+}
+
+.info-item span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+/* Улучшение карточки */
+.hero-content {
+    transition: border-color 0.4s ease;
+}
+
+.hero-content:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.location-grid {
+    display: flex;
+    gap: 25px; 
+    max-width: 1000px; 
+    margin: 50px auto;
+    padding-bottom: 100px;
+   transform: translate(20px, -10px);
+   width: 1500px;
+   height: 370px;
+}
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    flex: 1; /* Одинаковая ширина */
+    transition: transform 0.3s ease;
+    color: white;
+}
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.location-info {
+    padding: 40px;
+}
+.tag {
+    color: #00ff0d; 
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+.location-info h3 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    color: white;
+}
+
+.info-item .icon {
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Настройки блока с картой */
+.location-map {
+    padding: 10px; /* Тонкая рамка вокруг карты */
+    height: 350px;
+    overflow: hidden;
+}
+
+.location-map iframe {
+    border-radius: 15px;
+    /* Делаем карту темной, чтобы она вписалась в дизайн */
+    filter: grayscale(1) invert(0.9) contrast(1.2); 
+    opacity: 0.8;
+}
+
+.location-map iframe:hover {
+    filter: none; /* Карта становится цветной при наведении */
+    opacity: 1;
+    transition: 0.5s;
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 768px) {
+    .location-grid {
+        flex-direction: column;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,155 @@
+/* --- Анимации --- */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float-login {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* --- Стили для всей страницы входа --- */
+.login-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px); /* Чтобы карточка была по центру по высоте, учитывая шапку */
+    padding: 50px 0;
+}
+
+/* --- Карточка логина (общий стиль glass-card) --- */
+.login-card {
+    position: relative;
+    max-width: 450px;
+    width: 90%; /* Адаптивность для мобильных */
+    padding: 40px;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    color: rgb(255, 255, 255);
+    text-align: center;
+    overflow: hidden;
+
+    animation: slideInUp 0.8s ease-out forwards, float-login 4s ease-in-out infinite; /* Анимации */
+    animation-delay: 0.2s; /* Чтобы появилось после загрузки */
+}
+
+/* Заголовок формы */
+.login-card h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(90deg, #000000, #a7a7a7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.login-card h1 i {
+    color: #00ff0d; /* Иконка зеленого цвета */
+    font-size: 28px;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 13, 0.5));
+}
+
+/* Группы ввода (label + input) */
+.input-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #838383;
+    font-weight: 500;
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    width: calc(100% - 20px); /* С учетом padding */
+    padding: 12px 10px;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgba(0, 0, 0, 0.904);
+    border-radius: 8px;
+    color: rgb(255, 255, 255);
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input[type="text"]::placeholder,
+.input-group input[type="password"]::placeholder {
+    color: rgba(88, 88, 88, 0.5);
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="password"]:focus {
+    border-color: #00ff0d; /* Зеленая рамка при фокусе */
+    box-shadow: 0 0 10px rgba(0, 255, 13, 0.5);
+    background: rgb(255, 255, 255);
+}
+
+/* Кнопка "Zaloguj się" */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #00ff0d; /* Твой зеленый цвет */
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #00e60d; /* Чуть темнее при наведении */
+    transform: translateY(-2px);
+}
+
+/* Ссылка "Забыли пароль" */
+.forgot-password {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.forgot-password a {
+    color: #94a3b8; /* Светло-серый */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: #00ff0d; /* Зеленый при наведении */
+    text-decoration: underline;
+}
+
+/* Анимация пульсации для кнопки входа */
+@keyframes pulse-login-btn {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 13, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 255, 13, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 13, 0); }
+}
+
+.login-btn.pulse {
+    animation: pulse-login-btn 2s infinite;
+}
+body{
+    background-color: rgb(24, 23, 23);
+}
